@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const order_controller_1 = require("../controllers/order.controller");
+const auth_1 = require("../middleware/auth");
+const router = (0, express_1.Router)();
+router.use(auth_1.authenticateJWT);
+router.post('/', order_controller_1.createOrder);
+router.get('/', order_controller_1.getMyOrders);
+router.get('/addresses', order_controller_1.getAddresses);
+router.post('/address', order_controller_1.saveAddress);
+router.post('/coupon/apply', order_controller_1.applyCouponCode);
+router.get('/:id', order_controller_1.getOrderById);
+exports.default = router;
